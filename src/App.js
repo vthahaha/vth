@@ -1,5 +1,7 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Products from './pages/Products';
+import Users from './pages/Users';
+import Admin from './layouts/Admin'
 
 function App() {
   return (
