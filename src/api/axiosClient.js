@@ -2,7 +2,7 @@ import axios from 'axios';
 import { message } from 'antd';
 
 const axiosClient = axios.create({
-  baseURL: 'https://fakestoreapi.com',
+  baseURL: 'http://103.166.183.82:4040/api/v1',
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -23,7 +23,7 @@ axiosClient.interceptors.response.use(
       localStorage.removeItem('access_token');
       window.location.href = '/login';
     } else if (status === 403) {
-      message.warning("Bạn không có quyền truy cập tính năng này!");
+      message.warning("Bạn không có quyền truy cập!");
     } else if (status === 500) {
       message.error("Lỗi hệ thống Backend!");
     }
