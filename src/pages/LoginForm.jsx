@@ -1,41 +1,41 @@
 import React from "react";
 import { Form, Input, Button, Card, message } from "antd";
 import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom"; 
 import axiosClient from "../api/axiosClient";
 import { loginSchema } from "../schemas/LoginSchema";
 
 const LoginForm = () => {
   const [form] = Form.useForm();
-  const loginMutation = useMutation({
-  mutationFn: async (values) => {
-    loginSchema.parse(values); 
-    const payload = {
-      email: values.email.trim(),
-      password: values.password.trim()
-    };
-    const response = await axiosClient.post("/user/login", payload);
-    return response.data;
-  },
-onSuccess: (res) => {
-  console.log("Full API Response:", res);
-  const token = res?.data?.accessToken || 
-                res?.accessToken || 
-                res?.data?.token || 
-                res?.token;
+  const navigate = useNavigate(); 
 
-  if (token) {
-    localStorage.setItem("token", token);
-    message.success("Đăng nhập thành công!");
-    window.location.href = "/users"; 
-  } else {
-    message.error("Đăng nhập thành công nhưng không tìm thấy Token trong phản hồi!");
-  }
-},
-  onError: (error) => {
-    const errorMsg = error.response?.data?.message || "Sai tài khoản hoặc mật khẩu (401)";
-    message.error(errorMsg);
-  },
-});
+  const loginMutation = useMutation({
+    mutationFn: async (values) => {
+      loginSchema.parse(values);
+      
+      const payload = {
+        email: values.email.trim(),
+        password: values.password.trim()
+      };
+      const response = await axiosClient.post("/user/login", payload);
+      return response.data;
+    },
+    onSuccess: (res) => {
+      const token = res?.data?.token || res?.token || res?.data?.accessToken || res?.accessToken;
+
+      if (token) {
+        localStorage.setItem("token", token);
+        message.success("Đăng nhập thành công!");
+        
+        navigate("/admin", { replace: true }); 
+      } else {
+        message.error("Lỗi: Không tìm thấy token từ server!");
+      }
+    },
+    onError: (error) => {
+      message.error(error.response?.data?.message || "Đăng nhập thất bại");
+    },
+  });
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center', marginTop: 100 }}>

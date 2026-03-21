@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LoginForm from './pages/LoginForm';
-import UserPage from './pages/UserPage';
+import AdminPage from './pages/AdminPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,10 +25,10 @@ function App() {
         <Routes>
           <Route path="/login" element={<LoginForm />} />
           <Route 
-            path="/users" 
+            path="/admin" 
             element={
               <PrivateRoute>
-                <UserPage />
+                <AdminPage />
               </PrivateRoute>
             } 
           />
