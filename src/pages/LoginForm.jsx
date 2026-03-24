@@ -24,7 +24,7 @@ const LoginForm = () => {
       const token = res?.data?.token || res?.token || res?.data?.accessToken || res?.accessToken;
 
       if (token) {
-        localStorage.setItem("token", token);
+        localStorage.setItem("access_token", token);
         message.success("Đăng nhập thành công!");
         
         navigate("/admin", { replace: true }); 

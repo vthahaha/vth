@@ -113,13 +113,13 @@ const useDeleteTeacher = () => {
   });
 };
 
-// ── Sidebar menu ───────────────────────────────────────────────────────────────
+
 const menuItems = [
   { key: 'teachers', icon: <TeamOutlined />,           label: 'Quản lý giảng viên' },
   { key: 'students', icon: <UserOutlined />,            label: 'Quản lý sinh viên' },
 ];
 
-// ── Build action column (needs onDelete callback) ──────────────────────────────
+
 const makeActionColumn = (onDelete) => ({
   title: 'Thao tác',
   key: 'actions',
@@ -170,13 +170,15 @@ const AdminPage = () => {
   };
 
   const handleModalOk = () => {
-    form.validateFields().then((values) => {
-      if (activeMenu === 'students') {
-        addStudent.mutate(values, { onSuccess: () => setModalOpen(false) });
-      } else {
-        addTeacher.mutate(values, { onSuccess: () => setModalOpen(false) });
-      }
-    });
+    form.validateFields()
+      .then((values) => {
+        if (activeMenu === 'students') {
+          addStudent.mutate(values, { onSuccess: () => setModalOpen(false) });
+        } else {
+          addTeacher.mutate(values, { onSuccess: () => setModalOpen(false) });
+        }
+      })
+      .catch(() => {});
   };
 
   const handleDelete = (id) => {
@@ -260,7 +262,7 @@ const AdminPage = () => {
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      <Sider breakpoint="lg" collapsedWidth="0" style={{ background: '#1a1f36' }}>
+      <Sider breakpoint="lg" collapsedWidth="0" style={{ background: '#1a1f36', position: 'sticky', top: 0, height: '100vh' }}>
         <div style={{
           padding: '16px 12px', color: 'white',
           fontWeight: 'bold', fontSize: 13,
@@ -274,6 +276,7 @@ const AdminPage = () => {
           style={{ background: '#1a1f36', borderRight: 0 }}
           items={menuItems}
           onClick={({ key }) => setActiveMenu(key)}
+          position="absolute"
         />
       </Sider>
 
@@ -299,7 +302,7 @@ const AdminPage = () => {
         </Content>
       </Layout>
 
-      {/* ── Add Modal ──────────────────────────────────────────────────────────── */}
+  
       <Modal
         title={modalTitle}
         open={modalOpen}
@@ -308,7 +311,6 @@ const AdminPage = () => {
         okText="Lưu"
         cancelText="Hủy"
         confirmLoading={isSaving}
-        destroyOnClose
       >
         <Form form={form} layout="vertical" style={{ marginTop: 16 }}>
           <Form.Item
@@ -344,13 +346,6 @@ const AdminPage = () => {
 
           <Form.Item name="phoneNumber" label="Số điện thoại">
             <Input/>
-          </Form.Item>
-
-          <Form.Item
-            name="password" label="Mật khẩu"
-            rules={[{ required: true, message: 'Vui lòng nhập mật khẩu' }]}
-          >
-            <Input.Password/>
           </Form.Item>
         </Form>
       </Modal>

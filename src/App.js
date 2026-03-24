@@ -13,8 +13,7 @@ const queryClient = new QueryClient({
 });
 
 const PrivateRoute = ({ children }) => {
-  const token = localStorage.getItem('token'); 
-  console.log("Current Token in PrivateRoute:", token);
+  const token = localStorage.getItem('access_token');
   return token ? children : <Navigate to="/login" replace />;
 };
 
