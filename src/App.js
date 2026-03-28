@@ -1,13 +1,17 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LoginForm from './pages/LoginForm';
-import AdminPage from './pages/AdminPage';
+import AdminLayout from './pages/AdminLayout';
+import StudentsPage from './pages/admin/StudentsPage';
+import TeachersPage from './pages/admin/TeachersPage';
+import SubjectsPage from './pages/admin/SubjectsPage';
+import ChaptersPage from './pages/admin/ChaptersPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: 1,
-      refetchOnWindowFocus: false, 
+      refetchOnWindowFocus: false,
     },
   },
 });
@@ -23,14 +27,17 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginForm />} />
-          <Route 
-            path="/admin" 
-            element={
-              <PrivateRoute>
-                <AdminPage />
-              </PrivateRoute>
-            } 
-          />
+
+          <Route
+            path="/admin"
+            element={<PrivateRoute><AdminLayout /></PrivateRoute>}
+          >
+            <Route index element={<Navigate to="students" replace />} />
+            <Route path="students" element={<StudentsPage />} />
+            <Route path="teachers" element={<TeachersPage />} />
+            <Route path="subjects" element={<SubjectsPage />} />
+            <Route path="chapters" element={<ChaptersPage />} />
+          </Route>
 
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="*" element={<Navigate to="/login" replace />} />
