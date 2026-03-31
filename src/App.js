@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LoginForm from './pages/LoginForm';
-import AdminLayout from './pages/AdminLayout';
+import AdminLayout from './pages/AdminLayout.jsx';
 import StudentsPage from './pages/admin/StudentsPage';
 import TeachersPage from './pages/admin/TeachersPage';
 import SubjectsPage from './pages/admin/SubjectsPage';
 import ChaptersPage from './pages/admin/ChaptersPage';
+import ProfilePage from './pages/admin/ProfilePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -37,6 +38,7 @@ function App() {
             <Route path="teachers" element={<TeachersPage />} />
             <Route path="subjects" element={<SubjectsPage />} />
             <Route path="chapters" element={<ChaptersPage />} />
+            <Route path="profile" element={<ProfilePage />} />
           </Route>
 
           <Route path="/" element={<Navigate to="/login" replace />} />

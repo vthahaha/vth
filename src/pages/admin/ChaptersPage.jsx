@@ -9,23 +9,23 @@ import ActionCol from '../../components/ActionCol';
 const { Title, Text } = Typography;
 
 const ChaptersPage = () => {
-  const [page, setPage]       = useState(1);
-  const [modalOpen, setOpen]  = useState(false);
+  const [page, setPage] = useState(1);
+  const [modalOpen, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form] = Form.useForm();
 
-  const { data, isLoading, refetch }  = useGetChapters(page);
-  const { data: allSubjects }         = useGetAllSubjects();
+  const { data, isLoading, refetch } = useGetChapters(page);
+  const { data: allSubjects } = useGetAllSubjects();
   const add = useAddChapter();
   const del = useDeleteChapter();
-  const ed  = useEditChapter();
+  const ed = useEditChapter();
 
   const subjectOptions = (allSubjects?.data ?? []).map(s => ({
     value: s._id,
     label: `${s.name} (${s.subjectCode ?? ''})`,
   }));
 
-  const openAdd  = () => { setEditing(null); form.resetFields(); setOpen(true); };
+  const openAdd = () => { setEditing(null); form.resetFields(); setOpen(true); };
   const openEdit = (r) => {
     setEditing(r);
     form.setFieldsValue({ ...r, subjectId: r.subjectId?._id ?? r.subjectId });
@@ -35,21 +35,25 @@ const ChaptersPage = () => {
     form.validateFields().then((values) => {
       const onDone = () => { setOpen(false); setEditing(null); };
       editing ? ed.mutate({ id: editing._id, ...values }, { onSuccess: onDone })
-              : add.mutate(values, { onSuccess: onDone });
-    }).catch(() => {});
+        : add.mutate(values, { onSuccess: onDone });
+    }).catch(() => { });
   };
 
   const columns = [
-    { title: 'STT',           key: 'stt',              width: 60, render: (_, __, i) => i + 1 },
-    { title: 'Tên chapter',   dataIndex: 'name',           key: 'name' },
-    { title: 'Số chương',     dataIndex: 'chapterNumber',  key: 'chapterNumber' },
-    { title: 'Môn học', key: 'subject', render: (_, r) => {
-      const s = r.subjectId && typeof r.subjectId === 'object' ? r.subjectId : null;
-      return s ? `${s.name} (${s.subjectCode ?? ''})` : '';
-    }},
+    { title: 'STT', key: 'stt', width: 60, render: (_, __, i) => i + 1 },
+    { title: 'Tên chapter', dataIndex: 'name', key: 'name' },
+    { title: 'Số chương', dataIndex: 'chapterNumber', key: 'chapterNumber' },
+    {
+      title: 'Môn học', key: 'subject', render: (_, r) => {
+        const s = r.subjectId && typeof r.subjectId === 'object' ? r.subjectId : null;
+        return s ? `${s.name} (${s.subjectCode ?? ''})` : '';
+      }
+    },
     { title: 'Ngày cập nhật', dataIndex: 'updatedAt', key: 'updatedAt', render: fmtDate },
-    { title: 'Thao tác', key: 'actions', align: 'center',
-      render: (_, r) => <ActionCol record={r} onView={null} onEdit={openEdit} onDelete={(id) => del.mutate(id)} /> },
+    {
+      title: 'Thao tác', key: 'actions', align: 'center',
+      render: (_, r) => <ActionCol record={r} onView={null} onEdit={openEdit} onDelete={(id) => del.mutate(id)} />
+    },
   ];
 
   return (

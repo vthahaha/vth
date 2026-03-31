@@ -86,7 +86,6 @@ const TeachersPage = () => {
           <Form.Item name="identityCode" label="Mã giảng viên" rules={[{ required: true }]}><Input /></Form.Item>
           <Form.Item name="department" label="Khoa / Bộ môn" rules={[{ required: true }]}><Input /></Form.Item>
           <Form.Item name="phoneNumber" label="Số điện thoại"><Input /></Form.Item>
-          {!editing && <Form.Item name="password" label="Mật khẩu" rules={[{ required: true }]}><Input.Password /></Form.Item>}
         </Form>
       </Modal>
     </>
